@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adventní kalendář 🎄</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-scene="intro">
+
+  <header class="topbar">
+    <a class="brand" href="#intro" data-jump="intro"><span aria-hidden="true">🎄</span> <span data-text="brand"></span></a>
+    <p class="progress-pill" aria-live="polite"><span aria-hidden="true">🎁</span> <span class="progress-text"></span></p>
+  </header>
+
+  <main>
+    <!-- Intro: she scrolls down from here to the calendar -->
+    <section class="scene scene-intro" id="intro" data-scene="intro">
+      <div class="floaters" aria-hidden="true"></div>
+      <div class="wrap intro-grid">
+        <div class="intro-copy">
+          <p class="kicker reveal" data-text="intro.kicker"></p>
+          <h1 class="intro-name reveal"><span data-text="nameVocative"></span><span class="comma">.</span></h1>
+          <p class="lead reveal" data-text="intro.lead"></p>
+          <div class="intro-actions reveal">
+            <button class="btn btn-primary to-calendar" type="button" data-jump="calendar"><span data-text="intro.button"></span> <span aria-hidden="true">↓</span></button>
+          </div>
+        </div>
+        <button class="big-tree reveal" type="button" data-label="ui.treeLabel">🎄</button>
+      </div>
+      <button class="scroll-cue reveal" type="button" data-jump="calendar"><span data-text="intro.scrollCue"></span><span class="cue-arrow" aria-hidden="true">↓</span></button>
+    </section>
+
+    <!-- Calendar -->
+    <section class="scene scene-calendar" id="calendar" data-scene="calendar">
+      <div class="stars" aria-hidden="true"></div>
+      <div class="snow" aria-hidden="true"></div>
+      <div class="wrap calendar-grid">
+        <header class="scene-head">
+          <p class="kicker reveal" data-text="calendar.kicker"></p>
+          <h2 class="reveal" data-text="calendar.title"></h2>
+          <p class="lead reveal" data-text="calendar.lead"></p>
+          <p class="calendar-progress reveal"></p>
+        </header>
+        <div class="doors reveal" role="group" data-label="calendar.title"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- The day's item (also used for the secret) -->
+  <div class="day-modal" role="dialog" aria-modal="true" aria-labelledby="day-title" hidden>
+    <div class="day-card">
+      <p class="kicker day-date"></p>
+      <p class="day-emoji" aria-hidden="true"></p>
+      <h3 class="day-title" id="day-title"></h3>
+      <p class="day-text"></p>
+      <p class="meta day-meta"></p>
+      <p class="day-sign" hidden>— <span data-text="from"></span> <span aria-hidden="true">💗</span></p>
+      <button class="btn btn-primary day-close" type="button" data-text="ui.close"></button>
+    </div>
+  </div>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
