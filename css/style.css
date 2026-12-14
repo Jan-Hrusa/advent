@@ -98,10 +98,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
   font-family: var(--serif);
   font-style: italic;
   font-size: 1.15rem;
-  white-space: nowrap;
+  line-height: 1.15;
+  min-width: 0;
 }
 
 .progress-pill {
+  flex-shrink: 0;
   font-size: 0.85rem;
   letter-spacing: 0.04em;
   padding: 6px 14px;
@@ -180,6 +182,8 @@ body[data-scene="calendar"] .progress-pill { border-color: rgba(255, 255, 255, 0
 }
 .intro-name .comma { color: var(--accent); }
 .intro-actions { margin-top: 40px; }
+/* Keep the content clear of the scroll cue pinned to the bottom */
+.scene-intro { padding-bottom: 96px; }
 
 .big-tree {
   background: none;
@@ -421,7 +425,8 @@ body[data-scene="calendar"] .progress-pill { border-color: rgba(255, 255, 255, 0
 .day-title { font-size: clamp(1.9rem, 5vw, 2.4rem); }
 .day-text { color: var(--muted); max-width: 36ch; }
 .day-card .meta { color: var(--accent-deep); font-size: 0.85rem; letter-spacing: 0.04em; }
-.day-card .meta:empty { display: none; }
+/* Unfinished days may leave fields empty in config.js; empty ones take no gap */
+.day-card .meta:empty, .day-emoji:empty, .day-title:empty, .day-text:empty { display: none; }
 .day-sign { font-family: var(--serif); font-style: italic; color: var(--accent-deep); }
 .day-close { margin-top: 10px; }
 
@@ -478,6 +483,16 @@ body[data-scene="calendar"] .toast { background: #fff; color: var(--ink); }
   .door-orn { top: 3px; right: 5px; font-size: 0.6rem; }
   .door-tag { bottom: 3px; font-size: 0.55rem; }
   .day-card { padding: 32px 22px 24px; }
+  .topbar { gap: 12px; }
+  .brand { font-size: 1.05rem; }
+  .progress-pill { padding: 5px 11px; }
+}
+/* Short phones: a smaller tree and tighter gaps so the intro still fits one screen */
+@media (max-width: 560px) and (max-height: 700px) {
+  .scene-intro { padding-top: calc(var(--topbar) + 24px); }
+  .intro-grid { gap: 20px; }
+  .big-tree { font-size: 3.6rem; }
+  .intro-actions { margin-top: 28px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
