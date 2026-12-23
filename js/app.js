@@ -11,7 +11,7 @@
 
   const UI = C.ui;
   const DAYS = 31;
-  const SCENES = ["intro", "calendar"];
+  const SCENES = ["intro", "calendar", "coupons"];
   const LOVE = ["💗", "💕", "🎄", "❄️", "✨", "🎁", "⭐", "🥰"];
   const ORNAMENTS = ["❄", "✦", "♥", "★"];
   const BY_DAY = {};
@@ -141,6 +141,52 @@
     const n = state.opened.filter((d) => d <= upTo).length;
     $(".progress-text").textContent = `${n} / ${DAYS}`;
     $(".calendar-progress").textContent = fill(C.calendar.progress, { n });
+    renderCoupons();
+  }
+
+  /* ---------- Coupons: redeemable items from opened doors, ticked off by him in config ---------- */
+  // Items with a `day` take their text from that door; items without one are written in full in config
+  const COUPONS = ((C.coupons && C.coupons.items) || []).map((c, i) => {
+    if (c.day == null) return Object.assign({ key: "x" + i }, c);
+    if (!BY_DAY[c.day]) { console.warn(`coupons: no day ${c.day} in days`); return null; }
+    return Object.assign({ key: "d" + c.day }, BY_DAY[c.day], { day: c.day, done: !!c.done });
+  }).filter(Boolean);
+
+  // She sees a coupon once she opened its door (or once it's done); extras are always visible
+  const couponVisible = (c) => c.day == null || (c.day <= upTo && (c.done || state.opened.indexOf(c.day) >= 0));
+
+  function couponButton(c) {
+    const b = el("button", "coupon" + (c.done ? " done" : ""));
+    b.type = "button";
+    b.dataset.key = c.key;
+    const emoji = el("span", "coupon-emoji", c.emoji || "🎟️");
+    emoji.setAttribute("aria-hidden", "true");
+    const body = el("span", "coupon-body");
+    if (c.day != null) body.append(el("span", "coupon-day", `${c.day}. ${UI.month}`));
+    body.append(el("span", "coupon-title", cz(c.title || "")));
+    if (c.meta) body.append(el("span", "coupon-meta", cz(c.meta)));
+    b.append(emoji, body);
+    if (c.done) b.append(el("span", "coupon-stamp", C.coupons.stamp));
+    b.addEventListener("click", () => {
+      if (c.day != null) openDay(c.day);
+      else showCard({ kicker: C.coupons.kicker, emoji: c.emoji, title: c.title, text: c.text, meta: c.meta, signed: true });
+    });
+    return b;
+  }
+
+  function renderCoupons() {
+    if (!C.coupons) return;
+    const shown = COUPONS.filter(couponVisible);
+    const groups = { todo: shown.filter((c) => !c.done), done: shown.filter((c) => c.done) };
+    Object.keys(groups).forEach((g) => {
+      const box = $(`.coupon-group[data-group="${g}"]`);
+      box.hidden = groups[g].length === 0;
+      $(".coupon-count", box).textContent = groups[g].length;
+      $(".coupon-list", box).replaceChildren(...groups[g].map(couponButton));
+    });
+    $(".coupons-progress").textContent = shown.length ? fill(C.coupons.progress, { done: groups.done.length, n: shown.length }) : "";
+    const hidden = COUPONS.length - shown.length;
+    $(".coupons-note").textContent = cz(!shown.length ? C.coupons.empty : hidden ? C.coupons.more : "");
   }
 
   function doorClick(door, d, e) {

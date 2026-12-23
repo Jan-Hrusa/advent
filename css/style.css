@@ -28,6 +28,7 @@
 /* Background colour follows the section: pink intro, winter night for the calendar */
 body[data-scene="intro"]    { --bg: #fff1f5; }
 body[data-scene="calendar"] { --bg: var(--night); color: var(--night-ink); }
+body[data-scene="coupons"]  { --bg: #fff1f5; }
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -390,6 +391,109 @@ body[data-scene="calendar"] .progress-pill { border-color: rgba(255, 255, 255, 0
 .door.open .flap-front > * { opacity: 0; }
 /* Locked door rattles in its frame (on the flap, so the door's entry animation doesn't replay) */
 .door.nope .door-flap { animation: shake 0.4s; }
+
+/* Calendar: room for its scroll cue to the coupons */
+.scene-calendar { padding-bottom: 96px; }
+.scene-calendar .scroll-cue { color: #e2bfd0; }
+
+/* ---------- Coupons (pink again, ticket cards) ---------- */
+.coupons-head { max-width: 640px; margin-bottom: 40px; }
+.coupons-progress {
+  margin-top: 24px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.35rem;
+  color: var(--accent-deep);
+}
+.coupons-progress:empty { display: none; }
+.coupon-group + .coupon-group { margin-top: 36px; }
+.coupon-group-title {
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+.coupon-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.8em;
+  height: 1.8em;
+  padding: 0 0.5em;
+  margin-left: 6px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+  letter-spacing: 0;
+}
+.coupon-group[data-group="done"] .coupon-count { background: #dcebe3; color: var(--green); }
+.coupon-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 14px;
+}
+.coupon {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px 16px 22px;
+  border: 0;
+  border-radius: 18px;
+  background: var(--card);
+  color: var(--ink);
+  text-align: left;
+  box-shadow: var(--shadow);
+  transition: transform 0.25s var(--ease), box-shadow 0.25s;
+}
+/* Ticket notches on both sides */
+.coupon::before, .coupon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 14px; height: 14px;
+  margin-top: -7px;
+  border-radius: 50%;
+  background: var(--bg);
+}
+.coupon::before { left: -7px; }
+.coupon::after { right: -7px; }
+.coupon:hover { transform: translateY(-2px); }
+.coupon-emoji { font-size: 2rem; line-height: 1; }
+.coupon-body { display: grid; gap: 2px; min-width: 0; }
+.coupon-day {
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.coupon-title {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  line-height: 1.2;
+  font-variation-settings: "SOFT" 100, "opsz" 48;
+}
+.coupon-meta { font-size: 0.85rem; color: var(--accent-deep); }
+.coupon.done { background: #f8eff3; box-shadow: none; }
+.coupon.done .coupon-emoji { opacity: 0.55; filter: grayscale(0.5); }
+.coupon.done .coupon-title { color: var(--muted); }
+.coupon-stamp {
+  padding: 3px 9px;
+  border: 2px solid var(--green);
+  border-radius: 8px;
+  color: var(--green);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  rotate: -8deg;
+}
+.coupons-note { margin-top: 28px; color: var(--muted); }
+.coupons-note:empty { display: none; }
 
 /* ---------- Day card (modal) ---------- */
 .day-modal {

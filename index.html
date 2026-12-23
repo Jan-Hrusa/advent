@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Adventní kalendář 🎄</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
-  <link rel="stylesheet" href="fonts/fonts.css?v=2">
-  <link rel="stylesheet" href="css/style.css?v=2">
+  <link rel="stylesheet" href="fonts/fonts.css?v=3">
+  <link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body data-scene="intro">
 
@@ -46,6 +46,30 @@
         </header>
         <div class="doors reveal" role="group" data-label="calendar.title"></div>
       </div>
+      <button class="scroll-cue reveal" type="button" data-jump="coupons"><span data-text="calendar.scrollCue"></span><span class="cue-arrow" aria-hidden="true">↓</span></button>
+    </section>
+
+    <!-- Coupons and plans from the opened doors; he ticks them off in config.js -->
+    <section class="scene scene-coupons" id="coupons" data-scene="coupons">
+      <div class="wrap">
+        <header class="scene-head coupons-head">
+          <p class="kicker reveal" data-text="coupons.kicker"></p>
+          <h2 class="reveal" data-text="coupons.title"></h2>
+          <p class="lead reveal" data-text="coupons.lead"></p>
+          <p class="coupons-progress reveal"></p>
+        </header>
+        <div class="coupon-groups reveal">
+          <div class="coupon-group" data-group="todo">
+            <h3 class="coupon-group-title"><span data-text="coupons.todo"></span> <span class="coupon-count"></span></h3>
+            <div class="coupon-list"></div>
+          </div>
+          <div class="coupon-group" data-group="done">
+            <h3 class="coupon-group-title"><span data-text="coupons.done"></span> <span class="coupon-count"></span></h3>
+            <div class="coupon-list"></div>
+          </div>
+          <p class="coupons-note"></p>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -64,7 +88,7 @@
 
   <div class="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/config.js?v=2"></script>
-  <script src="js/app.js?v=2"></script>
+  <script src="js/config.js?v=3"></script>
+  <script src="js/app.js?v=3"></script>
 </body>
 </html>

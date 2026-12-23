@@ -30,7 +30,8 @@ window.ADVENT_CONFIG = {
     title: "Každý den jedno okénko",
     lead: "Otevřít můžeš dnešní okénko a všechna, která jsi zatím nestihla. Na ta další si musíš počkat 😁",
     progress: "Otevřeno {n} z 31",
-    today: "dnes"
+    today: "dnes",
+    scrollCue: "Tvoje kupony"
   },
 
   /* ===== 31 okének =====
@@ -68,6 +69,48 @@ window.ADVENT_CONFIG = {
     { day: 30, emoji: "🌟", title: "Plán na příští rok", text: "Oba napíšeme tři věci, které chceme příští rok spolu zažít, a pak je porovnáme.", meta: "Úkol" },
     { day: 31, emoji: "🎆", title: "Silvestr", text: "Děkuju za celý tenhle rok holčičko. Neumím si představit nikoho lepšího s kým bych ho mohl strávit. Pojedeme se o půlnoci koukat na ohňostroje.", meta: "O půlnoci" }
   ],
+
+  /* ===== Kupony a plány (sekce pod kalendářem) =====
+     Tady odškrtáváš, co už jste spolu splnili: done: false = čeká, done: true = splněno.
+     Ona uvidí jen kupony z okének, která už otevřela (a ty, které jsou splněné).
+     Řádek můžeš smazat nebo přidat ({ day: 5, done: false }). Kupon mimo kalendář přidáš takhle:
+       { emoji: "🎟️", title: "Název", text: "Popis", meta: "Kupon", done: false }
+     Po změně: commit + push (viz README). */
+  coupons: {
+    kicker: "Tvoje kupony",
+    title: "Všechno, co tě ještě čeká",
+    lead: "Tady máš pohromadě všechny kupony a plány z okének. Až něco spolu splníme, odškrtnu to.",
+    progress: "Splněno {done} z {n}",
+    todo: "Čeká na tebe",
+    done: "Splněno",
+    stamp: "Splněno ✓",
+    more: "Další kupony se schovávají v okénkách 🎁",
+    empty: "Zatím tu nic není. Otevři nějaké okénko 😉",
+    items: [
+      { day: 1,  done: false },  // První okénko!
+      { day: 2,  done: false },  // Horká čokoláda
+      { day: 6,  done: false },  // Filmový večer
+      { day: 7,  done: false },  // Masáž zádíček
+      { day: 8,  done: false },  // Zimní procházka
+      { day: 10, done: false },  // Snídaně do postýlky
+      { day: 11, done: false },  // Miska plná dobrůtek
+      { day: 12, done: false },  // Naše fotka
+      { day: 13, done: false },  // Přání bez ale
+      { day: 14, done: false },  // Herní večer
+      { day: 15, done: false },  // Mazlíkovací kupon
+      { day: 17, done: false },  // Tajné přání
+      { day: 18, done: false },  // Jedeme jedeme
+      { day: 19, done: false },  // Děláme sněhuláka
+      { day: 20, done: false },  // Kytička jen pro tebe
+      { day: 21, done: false },  // Nejdelší noc v roce
+      { day: 22, done: false },  // Dopis
+      { day: 25, done: false },  // Bruslení
+      { day: 26, done: false },  // Masáž masáží
+      { day: 29, done: false },  // Náš rok
+      { day: 30, done: false },  // Plán na příští rok
+      { day: 31, done: false }   // Silvestr
+    ]
+  },
 
   // Kliknutí na okénko, které ještě nejde otevřít: jedna z vět + kdy se otevře
   notYet: ["Ještě ne 😜", "Nekoukej dopředu 🙈", "Trpělivost holčičko 😘", "Hezký pokus 😏", "Tohle okénko je zamčené 🔒", "Nebuď zvědavá 🙂‍↔️"],
