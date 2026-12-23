@@ -87,22 +87,22 @@ window.ADVENT_CONFIG = {
     more: "Další kupony se schovávají v okénkách 🎁",
     empty: "Zatím tu nic není. Otevři nějaké okénko 😉",
     items: [
-      { day: 1,  done: false },  // První okénko!
+      { day: 1,  done: true },  // První okénko!
       { day: 2,  done: false },  // Horká čokoláda
-      { day: 6,  done: false },  // Filmový večer
-      { day: 7,  done: false },  // Masáž zádíček
+      { day: 6,  done: true },  // Filmový večer
+      { day: 7,  done: true },  // Masáž zádíček
       { day: 8,  done: false },  // Zimní procházka
       { day: 10, done: false },  // Snídaně do postýlky
-      { day: 11, done: false },  // Miska plná dobrůtek
+      { day: 11, done: true },  // Miska plná dobrůtek
       { day: 12, done: false },  // Naše fotka
       { day: 13, done: false },  // Přání bez ale
       { day: 14, done: false },  // Herní večer
       { day: 15, done: false },  // Mazlíkovací kupon
       { day: 17, done: false },  // Tajné přání
       { day: 18, done: false },  // Jedeme jedeme
-      { day: 19, done: false },  // Děláme sněhuláka
+      { day: 19, done: true },  // Děláme sněhuláka
       { day: 20, done: false },  // Kytička jen pro tebe
-      { day: 21, done: false },  // Nejdelší noc v roce
+      { day: 21, done: true },  // Nejdelší noc v roce
       { day: 22, done: false },  // Dopis
       { day: 25, done: false },  // Bruslení
       { day: 26, done: false },  // Masáž masáží
