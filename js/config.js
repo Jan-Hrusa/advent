@@ -58,15 +58,15 @@ window.ADVENT_CONFIG = {
     { day: 20, emoji: "💐", title: "Kytička jen pro tebe", text: "Až ti začne uvadat tvoje nová kytička, přinesu ti novou.", meta: "Kupon · Uvidíme kdy" },
     { day: 21, emoji: "❄️", title: "Nejdelší noc v roce", text: "Dneska je nejdelší noc, tak ji strávíme spolu.", meta: "Zimní slunovrat" },
     { day: 22, emoji: "✉️", title: "Dopis", text: "Dneska na tebe čeká opravdový dopis. Zeptej se mě na něj.", meta: "Vyzvednout u Honzíka" },
-    { day: 23, emoji: "", title: "", text: "", meta: "" },
-    { day: 24, emoji: "🎄", title: "Štědrý den", text: "Veselé Vánoce, Baruško! Jsi ten nejhezčí dárek, jaký jsem kdy dostal. Pod stromečkem na tebe něco čeká 🤫", meta: "Štědrý večer" },
-    { day: 25, emoji: "", title: "", text: "", meta: "" },
-    { day: 26, emoji: "", title: "", text: "", meta: "" },
-    { day: 27, emoji: "💌", title: "Proč tě miluju #4", text: "Protože se mnou máš trpělivost a pořád mě moc podporuješ. Moc si toho vážím!", meta: "Vzkaz" },
-    { day: 28, emoji: "", title: "", text: "", meta: "" },
+    { day: 23, emoji: "💌", title: "Proč tě miluju #4", text: "Protože jsi moc hodná, starostlivá a vždy chceš, aby se lidé kolem tebe měli hezky.Můžu vedle tebe růst a jsem za tebe moc vděčný.", meta: "Vzkaz" },
+    { day: 24, emoji: "🎄", title: "Štědrý den", text: "Veselé Vánoce, Baruško! Víš, že jsi ten nejhezčí dáreček, který mi kdy do života přicestoval? Pod stromečkem na tebe něco urřitě čeká a spolu to oslavíme popozítří. Už se moc těším!", meta: "Štědrý večer" },
+    { day: 25, emoji: "⛸️", title: "Bruslení", text: "Honzík tě zve na brusle! Popadni brusličky a rovnováhu a jde se na to.", meta: "Kupon · domluvíme den" },
+    { day: 26, emoji: "💆‍♀️", title: "Masáž masáží", text: "Celotělová hodinová masáž. Od hrášků až po hlavičku. Ani ouška neodejdou bez masáže", meta: "Kupon · 1 masáž" },
+    { day: 27, emoji: "🎄", title: "Naše Vánoce", text: "Neslyšíš náhodou zvonění? Naše Vánoce jsou tu! Najdi dárečky na tajném místě (pod stromečkem) od Ježíška (Honzíka) a rozbaluj rozbaluj!", meta: "Vánoce #2" },
+    { day: 28, emoji: "💌", title: "Proč tě miluju #5", text: "Protože se mnou máš trpělivost a pořád mě moc podporuješ. Moc si toho vážím!", meta: "Vzkaz" },
     { day: 29, emoji: "📷", title: "Náš rok", text: "Projdeme si spolu co se stalo za celý rok a všechno probereme a zhodnotíme.", meta: "Večer" },
     { day: 30, emoji: "🌟", title: "Plán na příští rok", text: "Oba napíšeme tři věci, které chceme příští rok spolu zažít, a pak je porovnáme.", meta: "Úkol" },
-    { day: 31, emoji: "🥂", title: "Silvestr", text: "Děkuju za celý tenhle rok holčičko. Neumím si představit nikoho lepšího s kým bych ho mohl strávit. Pojedeme se o půlnoci koukat na ohňostroje.", meta: "O půlnoci" }
+    { day: 31, emoji: "🎆", title: "Silvestr", text: "Děkuju za celý tenhle rok holčičko. Neumím si představit nikoho lepšího s kým bych ho mohl strávit. Pojedeme se o půlnoci koukat na ohňostroje.", meta: "O půlnoci" }
   ],
 
   // Kliknutí na okénko, které ještě nejde otevřít: jedna z vět + kdy se otevře
