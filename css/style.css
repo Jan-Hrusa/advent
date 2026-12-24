@@ -495,6 +495,24 @@ body[data-scene="calendar"] .progress-pill { border-color: rgba(255, 255, 255, 0
 .coupons-note { margin-top: 28px; color: var(--muted); }
 .coupons-note:empty { display: none; }
 
+/* ---------- Golden pig (moved around by app.js) ---------- */
+.pig {
+  position: absolute;
+  left: 0; top: 0;
+  z-index: 5; /* above the content, below the top bar */
+  width: 66px; height: 54px;
+  pointer-events: none;
+  visibility: hidden;
+}
+/* Really behind the content (tree) */
+.pig.back { z-index: 0; }
+/* Cut at the edge it peeks over */
+.pig.clip { clip-path: inset(-20px -20px 0 -20px); }
+.pig-body, .pig-flip { width: 100%; height: 100%; }
+.pig-body { transform-origin: 50% 100%; }
+.pig-flip { transition: transform 0.2s; }
+.pig svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
 /* ---------- Day card (modal) ---------- */
 .day-modal {
   position: fixed;
@@ -587,6 +605,7 @@ body[data-scene="calendar"] .toast { background: #fff; color: var(--ink); }
   .door-orn { top: 3px; right: 5px; font-size: 0.6rem; }
   .door-tag { bottom: 3px; font-size: 0.55rem; }
   .day-card { padding: 32px 22px 24px; }
+  .pig { width: 50px; height: 41px; }
   .topbar { gap: 12px; }
   .brand { font-size: 1.05rem; }
   .progress-pill { padding: 5px 11px; }

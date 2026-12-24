@@ -60,7 +60,7 @@ window.ADVENT_CONFIG = {
     { day: 21, emoji: "❄️", title: "Nejdelší noc v roce", text: "Dneska je nejdelší noc, tak ji strávíme spolu.", meta: "Zimní slunovrat" },
     { day: 22, emoji: "✉️", title: "Dopis", text: "Dneska na tebe čeká opravdový dopis. Zeptej se mě na něj.", meta: "Vyzvednout u Honzíka" },
     { day: 23, emoji: "💌", title: "Proč tě miluju #4", text: "Protože jsi moc hodná, starostlivá a vždy chceš, aby se lidé kolem tebe měli hezky. Můžu vedle tebe růst a jsem za tebe moc vděčný.", meta: "Vzkaz" },
-    { day: 24, emoji: "🎄", title: "Štědrý den", text: "Veselé Vánoce, Baruško! Víš, že jsi ten nejhezčí dáreček, který mi kdy do života přicestoval? Pod stromečkem na tebe něco určitě čeká a spolu to oslavíme popozítří. Už se moc těším!", meta: "Štědrý večer" },
+    { day: 24, emoji: "🎄", title: "Štědrý den", text: "Veselé Vánoce, Baruško! Víš, že jsi ten nejhezčí dáreček, který mi kdy do života přicestoval? Pod stromečkem na tebe něco určitě čeká a spolu to oslavíme popozítří. Už se moc těším! Zatím se koukej, třeba uvidíš prasátko.", meta: "Štědrý večer" },
     { day: 25, emoji: "⛸️", title: "Bruslení", text: "Honzík tě zve na brusle! Popadni brusličky a rovnováhu a jde se na to.", meta: "Kupon · domluvíme den" },
     { day: 26, emoji: "💆‍♀️", title: "Masáž masáží", text: "Celotělová hodinová masáž. Od hrášků až po hlavičku. Ani ouška neodejdou bez masáže.", meta: "Kupon · 1 masáž" },
     { day: 27, emoji: "🎄", title: "Naše Vánoce", text: "Neslyšíš náhodou zvonění? Naše Vánoce jsou tu! Najdi dárečky na tajném místě (pod stromečkem) od Ježíška (Honzíka) a rozbaluj rozbaluj!", meta: "Vánoce #2" },
@@ -117,6 +117,11 @@ window.ADVENT_CONFIG = {
   opensTomorrow: "Otevře se zítra.",
   opensIn: "Otevře se za {n} {dní}.",
   dayWords: ["den", "dny", "dní"],         // 1 den, 2–4 dny, 5+ dní
+
+  /* ===== Zlaté prasátko =====
+     Skáče po stránce, schovává se za okénka, kupony a stromeček a zase vykukuje.
+     enabled: true = zapnuto, false = vypnuto. pause = přibližná pauza mezi výstupy v sekundách (víc = vzácnější). */
+  pig: { enabled: true, pause: 2 },
 
   // Pětinásobné kliknutí na velký stromeček na začátku ukáže tohle
   secret: "Našla jsi tajemství 🙈 Jsi moje zvědavé zlatíčko! Za tohle máš pusu navíc.",
